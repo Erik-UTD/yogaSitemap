@@ -1,6 +1,6 @@
 import { Box } from "@mui/system";
 import { collection, getDocs } from "firebase/firestore";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useCallback, useContext, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { CardContext } from "../context/CardContext";
 import "../cssStyles/switchMode.css";
@@ -27,7 +27,7 @@ function App() {
 
   const { setProducts } = useContext(CardContext);
 
-  const getAllCard = async () => {
+  const getAllCard = useCallback(async () => {
     const productCollection = collection(db, "Productos");
 
     const result = await getDocs(productCollection);
@@ -38,11 +38,11 @@ function App() {
     }));
 
     setProducts(itemsResult);
-  };
+  }, [setProducts]);
 
   useEffect(() => {
     getAllCard();
-  }, []);
+  }, [getAllCard]);
 
   return (
     <BrowserRouter>

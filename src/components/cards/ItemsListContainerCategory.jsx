@@ -1,6 +1,6 @@
 import { Divider, Grid } from "@mui/material";
 import { Box } from "@mui/system";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useCallback, useContext, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 //import { useParams } from "react-router-dom";
 //import dataArray from "../ejemplo";
@@ -19,7 +19,7 @@ const ItemsListContainerCategory = ({ darkMode }) => {
   const [isLoading, setIsLoading] = useState(true);
   const { categoryId } = useParams();
 
-  const getProductsByCategory = async () => {
+  const getProductsByCategory = useCallback(async () => {
     const allProducts = getAllProducts();
 
     const productsCategory = allProducts.filter((product) => {
@@ -28,11 +28,11 @@ const ItemsListContainerCategory = ({ darkMode }) => {
 
     setProductsCategory(productsCategory);
     setIsLoading(false);
-  };
+  }, [categoryId, getAllProducts]);
 
   useEffect(() => {
     getProductsByCategory();
-  }, [categoryId]);
+  }, [getProductsByCategory]);
 
   return isLoading ? (
     <Spinner />

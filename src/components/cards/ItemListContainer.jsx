@@ -15,7 +15,7 @@ const ItemListContainer = ({ darkMode }) => {
     const products = getAllProducts();
     setItems(products);
     setIsLoading(false);
-  }, []);
+  }, [getAllProducts]);
 
   return isLoading ? (
     <Spinner />

@@ -1,6 +1,6 @@
 import { Grid } from "@mui/material";
 import { doc, getDoc } from "firebase/firestore";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { db } from "../../firebase";
 import Spinner from "../Spinner";
@@ -10,7 +10,7 @@ const ProductCardByIdItem = ({ darkMode }) => {
   const [product, setProduct] = useState({});
   const [isLoading, setIsLoading] = useState(true);
   const { productId } = useParams();
-  const getProductById = () => {
+  const getProductById = useCallback(() => {
     const ref = doc(db, "Productos", productId);
 
     getDoc(ref)
@@ -21,11 +21,11 @@ const ProductCardByIdItem = ({ darkMode }) => {
         }
       })
       .catch((err) => console.log(err.msg));
-  };
+  }, [productId]);
 
   useEffect(() => {
     getProductById();
-  }, [productId]);
+  }, [getProductById]);
 
   return isLoading ? (
     <Spinner />
