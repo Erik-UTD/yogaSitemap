@@ -10,13 +10,13 @@ import { useEffect } from "react";
 import "../cssStyles/transition.css";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
 
-const Información = () => {
-  const words = [
-    " CLASES DE YOGA",
-    " MEDITACION GUIADA",
-    " COACHING NUTRICIONAL",
-  ];
+const words = [
+  " CLASES DE YOGA",
+  " MEDITACION GUIADA",
+  " COACHING NUTRICIONAL",
+];
 
+const Información = () => {
   //const [paragraph, setParagraph] = useState("");
   const [paragraphCounter, setParagraphCounter] = useState(0);
 

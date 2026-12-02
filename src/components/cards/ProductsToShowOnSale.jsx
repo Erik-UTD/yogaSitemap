@@ -18,16 +18,17 @@ import Spinner from "../Spinner";
 import "../../cssStyles/transition.css";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
 
-const ProductsToShowOnSale = ({ darkMode }) => {
-  const words = [
-    "DESCUENTOS IMPERDIBLES ! ! ! ",
-    "NO TE LO PIERDAS ! ! !",
-    "10%  15%  25% LIQUIDACIÓN ! ! !",
-    "CON LA COMPRA DE 3 O MÁS PRODUCTOS OBTÉN BENEFICIOS ",
-    "AVERÍGUALO ! ! !",
-  ];
+const words = [
+  "DESCUENTOS IMPERDIBLES ! ! ! ",
+  "NO TE LO PIERDAS ! ! !",
+  "10%  15%  25% LIQUIDACIÓN ! ! !",
+  "CON LA COMPRA DE 3 O MÁS PRODUCTOS OBTÉN BENEFICIOS ",
+  "AVERÍGUALO ! ! !",
+];
 
-  const imagesSale = [ofertas, oferta1, oferta2, oferta3, oferta4, oferta5];
+const imagesSale = [ofertas, oferta1, oferta2, oferta3, oferta4, oferta5];
+
+const ProductsToShowOnSale = ({ darkMode }) => {
   const [paragraphCounter, setParagraphCounter] = useState(0);
 
   useEffect(() => {
